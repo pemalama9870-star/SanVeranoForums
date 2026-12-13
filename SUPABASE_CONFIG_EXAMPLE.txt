@@ -1,0 +1,1 @@
+Edit js/config.js with your Supabase project URL and anon/public key. Never add a service_role key or Discord webhook here.

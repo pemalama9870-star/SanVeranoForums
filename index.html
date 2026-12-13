@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101923">
+  <meta name="description" content="San Verano Roleplay community forum and official portal.">
+  <title>San Verano Roleplay — Community Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="js/config.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="topline"><div class="shell topline-inner"><span>OFFICIAL COMMUNITY PORTAL</span><span id="session-label">GUEST ACCESS</span></div></div>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="#home" aria-label="San Verano home"><span class="brand-mark">SV</span><span><b>SAN VERANO</b><small>ROLEPLAY COMMUNITY</small></span></a>
+      <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button>
+      <nav id="main-nav">
+        <a href="#forum">Forum</a><a href="#rules">Rules</a><a href="#applications">Applications</a><a href="#complaints">Complaints</a>
+        <a href="#admin" id="admin-nav" class="hidden">Administration</a>
+      </nav>
+      <div class="nav-actions"><button class="icon-button" id="theme-toggle" title="Toggle theme" aria-label="Toggle theme">◐</button><button class="button button-outline hidden" id="profile-open">My profile</button><button class="button button-outline" id="auth-open">Sign in</button><button class="button button-primary hidden" id="signout">Sign out</button></div>
+    </div>
+  </header>
+
+  <main class="shell page-shell">
+    <section id="view-home" class="view">
+      <div class="hero">
+        <div class="hero-copy"><div class="eyebrow"><span class="status-dot"></span> SAN VERANO • ESTABLISHED COMMUNITY</div>
+          <h1>Order. Integrity.<br><em>Roleplay.</em></h1>
+          <p>The official community portal for San Verano Roleplay. Join the conversation, review community standards, and submit your applications through one central platform.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#forum">Enter the forum <span>→</span></a><a class="button button-quiet" href="#rules">Read community rules</a></div>
+        </div>
+        <div class="hero-panel"><div class="panel-top"><span>COMMUNITY NOTICE</span><span class="panel-line"></span></div><div class="seal">SV</div><h3>Welcome to San Verano</h3><p>Respect the standard. Protect the experience. Build the story together.</p><a href="#forum" class="text-link">View community discussions →</a></div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span class="stat-label">COMMUNITY</span><strong>San Verano</strong><small>Official roleplay network</small></article>
+        <article class="stat-card"><span class="stat-label">PUBLIC FORUM</span><strong id="stat-discussions">—</strong><small>Community discussions</small></article>
+        <article class="stat-card"><span class="stat-label">COMMUNITY STANDARDS</span><strong>7 sections</strong><small>Rules and roleplay guidance</small></article>
+      </div>
+      <div class="section-heading"><div><span class="eyebrow">START HERE</span><h2>Community centre</h2></div><span class="muted">Everything in one place</span></div>
+      <div class="feature-grid">
+        <a class="feature-card" href="#forum"><span class="feature-index">01 / DISCUSS</span><h3>Community forum</h3><p>Ask questions, share updates, and take part in public discussions.</p><span class="card-arrow">Explore forum →</span></a>
+        <a class="feature-card" href="#applications"><span class="feature-index">02 / APPLY</span><h3>Applications</h3><p>Apply for department leadership, official company status, or a gang.</p><span class="card-arrow">View applications →</span></a>
+        <a class="feature-card" href="#rules"><span class="feature-index">03 / LEARN</span><h3>Rules & standards</h3><p>Read the standards that keep San Verano fair and immersive.</p><span class="card-arrow">Read the rules →</span></a>
+      </div>
+    </section>
+
+    <section id="view-forum" class="view hidden">
+      <div class="page-heading"><div><span class="eyebrow">COMMUNITY</span><h1>Discussion forum</h1><p>Public conversations from across San Verano.</p></div><button class="button button-primary auth-required" id="new-discussion">New discussion</button></div>
+      <div class="forum-layout"><div class="main-column"><div class="toolbar"><div class="tabs" id="forum-filters"><button class="tab active" data-filter="All">All topics</button><button class="tab" data-filter="Announcements">Announcements</button><button class="tab" data-filter="Support">Player support</button><button class="tab" data-filter="General">General</button></div><span class="muted" id="forum-count"></span></div><div id="discussion-list" class="discussion-list"><div class="empty-state">Loading discussions…</div></div></div>
+        <aside class="side-column"><div class="side-card"><span class="eyebrow">COMMUNITY ACCESS</span><h3>Make your voice heard.</h3><p>Sign in to start a discussion, reply to members, and manage your own posts.</p><button class="button button-outline button-block" id="side-auth">Sign in to participate</button></div><div class="side-card"><span class="eyebrow">QUICK LINKS</span><a class="side-link" href="#rules">Community rules <span>→</span></a><a class="side-link" href="#complaints">Submit a complaint <span>→</span></a><a class="side-link" href="#applications">Submit an application <span>→</span></a></div></aside></div>
+    </section>
+
+    <section id="view-discussion" class="view hidden"><button class="back-link" id="back-forum">← Back to forum</button><div id="discussion-detail"></div></section>
+
+    <section id="view-rules" class="view hidden"><div class="page-heading"><div><span class="eyebrow">COMMUNITY STANDARDS</span><h1>Rules & regulations</h1><p>Clear expectations for a fair, respectful roleplay environment.</p></div></div><div class="rules-layout"><aside class="rules-nav" id="rules-nav"></aside><div id="rules-content" class="rules-content"></div></div></section>
+
+    <section id="view-complaints" class="view hidden"><div class="page-heading"><div><span class="eyebrow">PLAYER SERVICES</span><h1>Complaints centre</h1><p>Submit a formal report for review by the administration team.</p></div><button class="button button-primary auth-required" id="new-complaint">Submit complaint</button></div><div class="notice"><strong>Confidential process</strong><span>Complaints are private. Only you and authorised administrators can view your submissions.</span></div><div id="complaints-list" class="data-list"></div></section>
+
+    <section id="view-applications" class="view hidden"><div class="page-heading"><div><span class="eyebrow">JOIN THE LEADERSHIP</span><h1>Applications</h1><p>Take responsibility and help shape the future of San Verano.</p></div></div><div class="application-types">
+      <article class="application-card"><span class="feature-index">01 / DEPARTMENTS</span><h3>Organisation leadership</h3><p>Apply to lead one of San Verano's public service organisations.</p><button class="button button-outline button-block auth-required" data-application="leadership">Start application</button></article>
+      <article class="application-card"><span class="feature-index">02 / BUSINESS</span><h3>Official company</h3><p>Request official recognition for a player-owned company.</p><button class="button button-outline button-block auth-required" data-application="company">Start application</button></article>
+      <article class="application-card"><span class="feature-index">03 / UNDERGROUND</span><h3>Gang creation</h3><p>Establish a credible organisation within the criminal roleplay scene.</p><button class="button button-outline button-block auth-required" data-application="gang">Start application</button></article>
+    </div><div class="section-heading compact"><div><span class="eyebrow">YOUR SUBMISSIONS</span><h2>Application history</h2></div></div><div id="applications-list" class="data-list"></div></section>
+
+    <section id="view-admin" class="view hidden"><div class="page-heading"><div><span class="eyebrow">RESTRICTED AREA</span><h1>Administration</h1><p>Community operations and moderation workspace.</p></div><span class="admin-indicator">ADMINISTRATOR ACCESS</span></div><div class="admin-tabs" id="admin-tabs"><button class="tab active" data-admin="applications">Applications</button><button class="tab" data-admin="complaints">Complaints</button><button class="tab" data-admin="discussions">Discussions</button><button class="tab" data-admin="rules">Rules</button><button class="tab" data-admin="members">Members</button></div><div id="admin-content" class="admin-content"></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="shell footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">SV</span><span><b>SAN VERANO</b><small>ROLEPLAY COMMUNITY</small></span></a><span>© <span id="year"></span> San Verano Roleplay. Community portal.</span><a href="#rules">Community standards</a></div></footer>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-header"><div><span class="eyebrow" id="modal-kicker">COMMUNITY PORTAL</span><h2 id="modal-title">Sign in</h2></div><button class="icon-button" id="modal-close" aria-label="Close">×</button></div><div id="modal-body"></div></section></div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+</body>
+</html>
